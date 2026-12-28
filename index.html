@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Bilal | Software Tester</title>
+<meta name="description" content="Portfolio of Ahmed Bilal, ISTQB certified software tester: manual, Selenium, API, database and performance testing.">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--text:#111827;--muted:#56627a;--line:#dde3ee;--accent:#0f766e;--term:#0b1220;--termtext:#a7f3d0}
+:root[data-theme=dark]{--bg:#0b1020;--card:#141b2e;--text:#e8edf7;--muted:#9aa6c0;--line:#26304a;--accent:#2dd4bf;--term:#050914}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 system-ui,Segoe UI,Roboto,sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-block:12px}
+nav b{margin-right:auto}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:8px 16px}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;padding-block:64px}
+.hero img{width:96px;height:96px;border-radius:50%;margin-bottom:16px;border:3px solid var(--accent)}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15}
+h2{font-size:1.6rem;margin-bottom:20px}
+.role{color:var(--accent);font-weight:600;margin:6px 0 12px}
+.muted{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+pre{background:var(--term);color:var(--termtext);border-radius:12px;padding:20px;min-height:250px;font:14px/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+section{padding-block:44px;scroll-margin-top:60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card ul{padding-left:18px;margin:8px 0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{padding:4px 14px}
+.filters button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+input{font:inherit;width:100%;max-width:340px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);margin-bottom:16px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:18px}.stats strong{display:block;font-size:1.8rem;color:var(--accent)}
+footer{border-top:1px solid var(--line);padding-block:24px;margin-top:30px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-block:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+  <b data-f="name"></b>
+  <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  <button id="theme" aria-label="Toggle dark mode">◐</button>
+</nav></header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <img id="avatar" alt="" hidden>
+      <h1 data-f="name"></h1>
+      <p class="role" data-f="title"></p>
+      <p class="muted" data-f="intro"></p>
+      <div class="actions" id="actions"></div>
+    </div>
+    <pre id="term" aria-label="Terminal introduction"></pre>
+  </div>
+  <section id="about"><h2>About</h2><p data-f="about"></p><div class="stats" id="stats"></div></section>
+  <section><h2>Education &amp; Training</h2><div class="grid" id="edu"></div></section>
+  <section id="skills"><h2>Skills</h2><div class="grid" id="skillsGrid"></div></section>
+  <section id="projects"><h2>Projects</h2><input id="search" type="search" placeholder="Search projects..." aria-label="Search projects"><div class="filters" id="filters"></div><div class="grid" id="projectsGrid"></div><p class="muted" id="status">Loading projects from GitHub...</p></section>
+  <section><h2>Certifications &amp; Languages</h2><div class="grid" id="certs"></div></section>
+  <section id="contact"><h2>Contact</h2><p class="muted">I'm open to software testing roles. Email is the fastest way to reach me.</p><div class="actions" id="contacts"></div></section>
+</main>
+<footer class="wrap muted" id="foot"></footer>
+<script>
+// عدّل بياناتك من هنا بس، من غير ما تلمس index.html
+window.PORTFOLIO = {
+  name: "Ahmed Bilal",
+  title: "Software Tester · ISTQB® CTFL",
+  github: "icepimo",
+  hide: [],   // أسماء repos مش عايزها تظهر، مثال: ["blog"]
+  email: "ahmed.bilal.2001.ab@gmail.com",
+  phone: "+201042285804",
+  linkedin: "https://www.linkedin.com/in/ahmed-bilal-b1aa462b9/",
+  cv: "Ahmed_Bilal_CV.pdf",
+  intro: "I break things on purpose so your users don't have to. Computer Engineering graduate with hands-on project work in manual testing, Selenium automation, API, database and performance testing.",
+  about: "I'm a Computer Engineering graduate (2024) and ISTQB® Certified Tester, looking for my first Software Testing role. I'm detail-oriented, familiar with Agile/Scrum and comfortable working in a team.",
+  terminal: [
+    "$ whoami",
+    "ahmed-bilal :: software tester",
+    "$ cat certification.txt",
+    "ISTQB® Certified Tester - Foundation Level (CTFL)",
+    "$ ls skills/",
+    "manual  selenium  api  sql  jmeter  mobile  security",
+    "$ echo $STATUS",
+    "Open to my first QA role"
+  ],
+  education: [
+    { title: "B.Eng. in Computer Engineering", place: "Pharos University (PUA), Alexandria", date: "2019 – 2024" }
+  ],
+  training: [
+    { title: "Hire Ready Program", place: "National Telecommunication Institute (NTI)", date: "Oct 2026 – Present",
+      points: ["Professional soft skills: communication, teamwork, problem-solving, time management and workplace etiquette.",
+               "Career readiness for Software Quality Assurance roles."] }
+  ],
+  skills: {
+    "Manual Testing": ["Test Scenarios","Test Case Design","Test Execution","Boundary Value Analysis","Regression","Exploratory"],
+    "Automation": ["Selenium WebDriver","Java","TestNG","Maven","POM","@FindBy","Data-Driven"],
+    "API Testing": ["Postman","REST APIs","JavaScript Test Scripts","Environment Variables","Response Validation"],
+    "Performance": ["Apache JMeter","Script Recorder","Thread Groups","Assertions","Timers","CSV Parameterization"],
+    "Database": ["MySQL","SQL","CRUD","Constraints","Triggers","Data Integrity"],
+    "Mobile": ["Functional Testing","UI Testing"],
+    "Security": ["Fundamentals","OWASP Top 10","Authentication","Authorization"]
+  },
+  projects: [
+    { name: "ESP-Assistant", type: "Graduation Project", url: "https://github.com/ImmortalBoi/ESP-Assistant",
+      points: ["Manual testing of a Flutter IoT app (Bluetooth, Wi-Fi, MQTT) with ESP32 devices, end to end with Go APIs and AWS.",
+               "API and performance testing of backend services: authentication, MQTT, code compilation and S3 storage."],
+      tags: ["Manual","API","Performance","IoT"] },
+    { name: "Guru99 Banking System", type: "Manual Testing", url: "https://github.com/icepimo/Guru99-Testing",
+      points: ["Tested four versions (V1–V4) in a 5-member team.",
+               "Designed 45+ test cases for deposit, withdrawal and transaction features.",
+               "Reported 8+ defects in Jira, including withdrawals exceeding the balance."],
+      tags: ["Manual","Jira","Web"] },
+    { name: "Trello REST API", type: "API Testing", url: "https://github.com/icepimo/Trello-API-Testing",
+      points: ["CRUD testing for boards, lists and cards with key and token authentication.",
+               "JavaScript tests for data, status codes and response times under 1000 ms.",
+               "Dynamic test data and chained requests with environment variables."],
+      tags: ["Postman","JavaScript","API"] },
+    { name: "OrangeHRM", type: "Performance Testing", url: "https://github.com/icepimo/Performance-Testing-OrangeHRM",
+      points: ["JMeter test plan covering seven HTTP workflows.",
+               "CSV parameterization, cookie management, assertions, transaction controllers and timers.",
+               "Summary and Aggregate Reports for response time analysis."],
+      tags: ["JMeter","Performance"] },
+    { name: "ParaBank", type: "Test Automation", url: "https://github.com/icepimo/NTI-Automation-Project-ParaBank",
+      points: ["Automated login, fund transfer and transaction search in a 5-member team.",
+               "Page Object Model with @FindBy, data-driven testing, TestNG and Maven."],
+      tags: ["Selenium","Java","TestNG","POM"] }
+  ],
+  certificates: [
+    { title: "ISTQB® Certified Tester – Foundation Level (CTFL)", place: "ISTQB®" },
+    { title: "Complete Bootcamp in Software Testing", place: "Tarek Roshdy, 2026" }
+  ],
+  languages: ["Arabic: Native", "English: Fluent"]
+};
+</script>
+<script>
+const D = window.PORTFOLIO, $ = id => document.getElementById(id);
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids.filter(Boolean));
+  return n;
+}
+const link = (text, href, cls = "") => el("a", {textContent: text, href, className: cls,
+  ...(href.startsWith("http") ? {target: "_blank", rel: "noopener"} : {})});
+const tags = list => el("div", {className: "tags"}, ...list.map(t => el("span", {className: "tag", textContent: t})));
+const card = (...kids) => el("article", {className: "card"}, ...kids);
+const bullets = list => el("ul", {}, ...list.map(p => el("li", {textContent: p})));
+const gh = "https://github.com/" + D.github;
+
+document.querySelectorAll("[data-f]").forEach(n => n.textContent = D[n.dataset.f]);
+$("actions").append(link("Get in touch", "#contact", "btn main"), link("GitHub", gh, "btn"), link("Download CV", D.cv, "btn"));
+$("contacts").append(link(D.email, "mailto:" + D.email, "btn main"), link(D.phone, "tel:" + D.phone, "btn"),
+  link("LinkedIn", D.linkedin, "btn"), link("GitHub", gh, "btn"));
+[...D.education, ...D.training].forEach(e => $("edu").append(card(
+  el("h3", {textContent: e.title}), el("p", {textContent: e.place}),
+  el("p", {className: "muted", textContent: e.date}), e.points && bullets(e.points))));
+Object.entries(D.skills).forEach(([k, v]) => $("skillsGrid").append(card(el("h3", {textContent: k}), tags(v))));
+[...D.certificates, {title: "Languages", place: D.languages.join(" · ")}].forEach(c =>
+  $("certs").append(card(el("h3", {textContent: c.title}), el("p", {className: "muted", textContent: c.place}))));
+$("foot").textContent = "© " + new Date().getFullYear() + " " + D.name;
+
+// projects: the ones written above + every other public repo from GitHub
+let repos = [], active = "All";
+function showProjects() {
+  const q = $("search").value.trim().toLowerCase();
+  const list = [...D.projects, ...repos].filter(p =>
+    (active === "All" || p.tags.includes(active)) &&
+    [p.name, p.type, ...p.points, ...p.tags].join(" ").toLowerCase().includes(q));
+  $("projectsGrid").replaceChildren(...list.map(p => card(
+    el("p", {className: "muted", textContent: p.type}), el("h3", {textContent: p.name}),
+    bullets(p.points), tags(p.tags), el("p", {}, link("View on GitHub →", p.url)))));
+  [...$("filters").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === active));
+}
+["All", "Manual", "API", "Database", "Performance", "Selenium"].forEach(t =>
+  $("filters").append(el("button", {textContent: t, onclick: () => { active = t; showProjects() }})));
+$("search").oninput = showProjects;
+showProjects();
+
+// turn a GitHub repo into a project card
+function toProject(r) {
+  const words = [r.name, r.description || "", ...(r.topics || [])].join(" ").toLowerCase();
+  const auto = [["Manual", /manual/], ["API", /api|postman/], ["Database", /data-?base|sql/],
+    ["Performance", /performance|jmeter/], ["Selenium", /selenium|automation/]].filter(x => x[1].test(words)).map(x => x[0]);
+  return {
+    name: r.name.replace(/[-_]+/g, " "), url: r.html_url,
+    type: "Updated " + new Date(r.pushed_at).toLocaleDateString("en-GB", {month: "short", year: "numeric"}),
+    points: r.description ? [r.description] : [],
+    tags: [...new Set([...auto, r.language, ...(r.topics || [])].filter(Boolean))]
+  };
+}
+
+// theme
+const store = {get: k => { try { return localStorage.getItem(k) } catch { return null } },
+               set: (k, v) => { try { localStorage.setItem(k, v) } catch {} }};
+const root = document.documentElement;
+root.dataset.theme = store.get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("theme").onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; store.set("theme", root.dataset.theme) };
+
+// typing terminal
+const text = D.terminal.join("\n");
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) $("term").textContent = text;
+else { let i = 0; const type = () => { $("term").textContent = text.slice(0, ++i); if (i < text.length) setTimeout(type, 25) }; type() }
+
+// live GitHub data
+function stats() {
+  $("stats").replaceChildren(...[[D.projects.length + repos.length, "Projects"], [Object.keys(D.skills).length, "Testing areas"]]
+    .map(([n, l]) => el("div", {}, el("strong", {textContent: n}), l)));
+}
+stats();
+async function getJSON(url) {
+  const res = await fetch(url, {cache: "no-cache"});
+  if (!res.ok) throw new Error(res.status);
+  return res.json();
+}
+(async () => {
+  const api = "https://api.github.com/users/" + D.github;
+  getJSON(api).then(u => { $("avatar").src = u.avatar_url; $("avatar").alt = D.name; $("avatar").hidden = false }).catch(() => {});
+  try {
+    const all = await getJSON(api + "/repos?per_page=100&sort=pushed");
+    const skip = new Set([D.github + ".github.io", D.github, ...D.hide].map(s => s.toLowerCase()));
+    const listed = new Set(D.projects.map(p => p.url.toLowerCase()));
+    repos = all.filter(r => !r.fork && !skip.has(r.name.toLowerCase()) && !listed.has(r.html_url.toLowerCase())).map(toProject);
+    $("status").textContent = "";
+    stats(); showProjects();
+  } catch {
+    $("status").replaceChildren("Couldn't load more projects right now. ", link("See them on GitHub →", gh));
+  }
+})();
+</script>
+</body>
+</html>
